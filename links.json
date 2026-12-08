@@ -1,0 +1,30 @@
+{
+  "pengaturan": {
+    "sekolah": "SMPN 52 BEKASI",
+    "judul": "TKA",
+    "subjudul": "Tes Kompetensi Akademik",
+    "warnaUtama": "#f37021",
+    "warnaHero": "#fff4e0",
+    "logo": ""
+  },
+  "jadwal": [
+    {
+      "kategori": "sekarang",
+      "mapel": "Matematika",
+      "tombol": [
+        {
+          "label": "Kelas 7",
+          "url": ""
+        },
+        {
+          "label": "Kelas 8",
+          "url": "https://irfan135795.github.io/CBT-SMPN-52-FULLNAME-SISWA/?room=iad-jmkotj&bc=1&ass=1&hss=0&hsec=120&ec=1&ci=4&wm=e&token=IRFAN2026&n=5&ts=1796758762273"
+        },
+        {
+          "label": "Kelas 9",
+          "url": ""
+        }
+      ]
+    }
+  ]
+}
