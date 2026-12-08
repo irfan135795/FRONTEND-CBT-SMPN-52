@@ -1,512 +1,486 @@
 <!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title id="page-title">Portal Ujian Sekolah</title>
-    <style>
-      :root {
-        --warna-utama: #f37021;
-        --warna-hero: #fff4e0;
-      }
-      body {
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        margin: 0;
-        padding: 0;
-        color: #1a1a1a;
-        background-color: #ffffff;
-      }
-      .container {
-        max-width: 1024px;
-        margin: 0 auto;
-        padding: 0 20px;
-      }
-      .nav {
-        padding: 16px 0;
-        border-bottom: 1px solid #eaeaea;
-        background: #fff;
-      }
-      .nav .container {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .logo {
-        font-size: 1.25rem;
-        font-weight: 800;
-        letter-spacing: 0.5px;
-      }
-      .nav-links {
-        display: flex;
-        gap: 20px;
-      }
-      .nav a {
-        text-decoration: none;
-        color: #333;
-        font-weight: 500;
-      }
-      .hero {
-        min-height: 26vh;
-        padding: 3rem 0;
-        background: var(--warna-hero);
-        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-      }
-      .hero h1 {
-        font-size: 2.75rem;
-        margin: 0 0 10px 0;
-      }
-      .hero p {
-        font-size: 1.15rem;
-        margin: 0;
-        color: #444;
-      }
-      h2 {
-        font-size: 1.5rem;
-        margin-top: 32px;
-        margin-bottom: 14px;
-        padding-bottom: 6px;
-        border-bottom: 2px solid #f0f0f0;
-      }
-      .mapel-group {
-        margin-bottom: 18px;
-      }
-      .mapel-title {
-        font-weight: 600;
-        margin: 0 0 8px 0;
-        font-size: 1.05rem;
-      }
-      .btn {
-        display: inline-block;
-        background-color: var(--warna-utama);
-        color: #ffffff;
-        padding: 8px 22px;
-        border: 2px solid #111;
-        border-radius: 24px;
-        font-size: 0.92rem;
-        font-weight: 600;
-        cursor: pointer;
-        margin-right: 8px;
-        margin-bottom: 8px;
-        transition: transform 0.1s ease, filter 0.15s ease;
-      }
-      .btn:hover {
-        filter: brightness(0.9);
-        transform: translateY(-1px);
-      }
-      footer {
-        margin-top: 60px;
-        padding: 20px 0;
-        text-align: center;
-        font-size: 0.85rem;
-        color: #777;
-        border-top: 1px solid #eee;
-      }
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Portal Ujian Sekolah</title>
+  <style>
+    :root { --warna-utama: #f37021; --warna-hero: #fff4e0; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; color: #1a1a1a; background: #fff; }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 20px; }
+    .nav { padding: 16px 0; border-bottom: 1px solid #eaeaea; background: #fff; }
+    .nav .container { display: flex; align-items: center; justify-content: space-between; }
+    .brand-wrapper { display: flex; align-items: center; gap: 10px; }
+    .nav-logo-img { height: 38px; width: auto; object-fit: contain; display: none; }
+    .logo { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.5px; }
+    .nav-links { display: flex; align-items: center; gap: 16px; }
+    .nav a { text-decoration: none; color: #333; font-weight: 500; }
+    .btn-admin { background: #f1f3f5; border: 1px solid #ccc; padding: 6px 12px; border-radius: 6px; font-size: 0.84rem; font-weight: 600; cursor: pointer; color: #333; }
+    .btn-admin:hover { background: #e2e6ea; }
+    .hero { min-height: 24vh; padding: 2.8rem 0; background: var(--warna-hero); border-bottom: 1px solid rgba(0, 0, 0, 0.05); }
+    .hero-content { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .hero-logo-img { height: 76px; width: auto; object-fit: contain; display: none; }
+    .hero h1 { font-size: 2.6rem; margin: 0 0 8px 0; }
+    .hero p { font-size: 1.12rem; margin: 0; color: #444; }
+    h2 { font-size: 1.45rem; margin-top: 32px; margin-bottom: 14px; padding-bottom: 6px; border-bottom: 2px solid #f0f0f0; }
+    .mapel-group { margin-bottom: 18px; }
+    .mapel-title { font-weight: 600; margin: 0 0 8px 0; font-size: 1.05rem; }
+    .btn { display: inline-block; background-color: var(--warna-utama); color: #ffffff; padding: 8px 22px; border: 2px solid #111; border-radius: 24px; font-size: 0.92rem; font-weight: 600; cursor: pointer; margin-right: 8px; margin-bottom: 8px; transition: transform 0.1s ease, filter 0.15s ease; }
+    .btn:hover { filter: brightness(0.9); transform: translateY(-1px); }
+    footer { margin-top: 60px; padding: 20px 0; text-align: center; font-size: 0.85rem; color: #777; border-top: 1px solid #eee; }
 
-      /* PANEL ADMIN */
-      #panelAdmin {
-        display: none;
-        margin: 40px 0 60px;
-        padding: 24px;
-        border: 2px solid #198754;
-        border-radius: 10px;
-        background: #f8faf9;
-      }
-      .admin-section {
-        background: #ffffff;
-        border: 1px solid #d8dee4;
-        padding: 16px;
-        border-radius: 8px;
-        margin-bottom: 18px;
-      }
-      .admin-section h4 {
-        margin: 0 0 12px 0;
-        color: #198754;
-      }
-      .grid-2 {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 12px;
-      }
-      .row-tombol {
-        display: flex;
-        gap: 8px;
-        margin-bottom: 8px;
-        flex-wrap: wrap;
-      }
-      label {
-        font-size: 0.85rem;
-        font-weight: 600;
-        display: block;
-        margin-bottom: 4px;
-      }
-      input[type='text'],
-      input[type='password'],
-      select {
-        width: 100%;
-        box-sizing: border-box;
-        padding: 8px 10px;
-        border: 1px solid #bbb;
-        border-radius: 5px;
-        font-size: 0.92rem;
-      }
-      input[type='color'] {
-        width: 100%;
-        height: 36px;
-        border: 1px solid #bbb;
-        border-radius: 5px;
-        cursor: pointer;
-      }
-      .btn-kecil {
-        padding: 7px 14px;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-        color: white;
-        font-weight: 600;
-        font-size: 0.88rem;
-      }
-    </style>
-  </head>
-  <body>
-    <!-- NAVIGASI -->
-    <nav class="nav">
-      <div class="container">
-        <span class="logo" id="tampil-sekolah">NAMA SEKOLAH</span>
-        <div class="nav-links">
-          <a href="#jadwal">Jadwal Ujian</a>
+    /* PANEL ADMIN (POSISI DI BAWAH) */
+    #panelAdmin { display: none; margin: 44px 0 60px; padding: 24px; border: 2px solid #198754; border-radius: 10px; background: #f8faf9; }
+    .admin-section { background: #ffffff; border: 1px solid #d8dee4; padding: 16px; border-radius: 8px; margin-bottom: 18px; }
+    .admin-section h4 { margin: 0 0 12px 0; color: #198754; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .row-tombol { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    label { font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 4px; }
+    input[type='text'], input[type='password'], input[type='file'], select { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #bbb; border-radius: 5px; font-size: 0.92rem; background: #fff; }
+    input[type='color'] { width: 100%; height: 36px; border: 1px solid #bbb; border-radius: 5px; cursor: pointer; }
+    .btn-kecil { padding: 7px 14px; border: none; border-radius: 5px; cursor: pointer; color: white; font-weight: 600; font-size: 0.88rem; }
+    #preview-logo-admin { height: 46px; width: auto; border: 1px solid #ccc; border-radius: 6px; padding: 3px; background: #fff; display: none; }
+    .status-box { margin-top: 12px; padding: 12px 14px; border-radius: 6px; font-size: 0.92rem; font-weight: 600; display: none; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <div class="brand-wrapper">
+        <img id="tampil-logo-nav" class="nav-logo-img" alt="Logo" onerror="this.style.display='none'" />
+        <span class="logo" id="tampil-sekolah">SMPN 52 BEKASI</span>
+      </div>
+      <div class="nav-links">
+        <a href="#jadwal">Jadwal Ujian</a>
+        <button type="button" class="btn-admin" onclick="toggleAdmin()">⚙️ Admin</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-content">
+      <img id="tampil-logo-hero" class="hero-logo-img" alt="Logo" onerror="this.style.display='none'" />
+      <div>
+        <h1 id="tampil-judul">PSAS Genap</h1>
+        <p id="tampil-subjudul">Penilaian Sumatif Akhir Semester</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="jadwal">
+    <h2>Jadwal Sekarang</h2>
+    <div id="wadah-sekarang">Memuat jadwal...</div>
+
+    <h2>Jadwal Berikutnya</h2>
+    <div id="wadah-berikutnya">Memuat jadwal...</div>
+
+    <!-- PANEL ADMIN DI BAWAH -->
+    <div id="panelAdmin">
+      <h3 style="margin-top:0;">⚙️ Panel Admin Portal Ujian</h3>
+
+      <div class="admin-section">
+        <h4>1. Koneksi Repository GitHub</h4>
+        <div class="grid-2">
+          <div>
+            <label>Username GitHub:</label>
+            <input type="text" id="gh-user" value="irfan135795" />
+          </div>
+          <div>
+            <label>Nama Repository:</label>
+            <input type="text" id="gh-repo" value="FRONTEND-CBT-SMPN-52" />
+          </div>
+          <div>
+            <label>GitHub Token (Classic - centang repo):</label>
+            <input type="password" id="gh-token" placeholder="Paste token ghp_... di sini" />
+          </div>
         </div>
+        <button type="button" onclick="tesKoneksiGitHub()" class="btn-kecil" style="background:#0d6efd; margin-top:10px;">
+          🔍 Cek Koneksi Token & Repo
+        </button>
+        <div id="statusTes" class="status-box"></div>
       </div>
-    </nav>
 
-    <!-- HERO BANNER -->
-    <header class="hero">
-      <div class="container">
-        <h1 id="tampil-judul">Judul Ujian</h1>
-        <p id="tampil-subjudul">Subjudul / Keterangan Penilaian</p>
-      </div>
-    </header>
-
-    <!-- KONTEN JADWAL SISWA -->
-    <main class="container" id="jadwal">
-      <h2>Jadwal Sekarang</h2>
-      <div id="wadah-sekarang">Memuat jadwal...</div>
-
-      <h2>Jadwal Berikutnya</h2>
-      <div id="wadah-berikutnya">Memuat jadwal...</div>
-
-      <!-- PANEL ADMIN WHITE-LABEL -->
-      <div id="panelAdmin">
-        <h3 style="margin-top: 0;">⚙️ Panel Admin Portal Ujian</h3>
-
-        <!-- 1. KONEKSI GITHUB (DISIMPAN LOKAL DI BROWSER ADMIN) -->
-        <div class="admin-section">
-          <h4>1. Koneksi Repository GitHub (Otomatis Tersimpan di Browser Ini)</h4>
-          <div class="grid-2">
-            <div>
-              <label>Username GitHub:</label>
-              <input type="text" id="gh-user" placeholder="Contoh: irfan135795" />
+      <div class="admin-section">
+        <h4>2. Identitas Sekolah, Logo & Warna Tema</h4>
+        <div class="grid-2">
+          <div>
+            <label>Nama Sekolah:</label>
+            <input type="text" id="set-sekolah" oninput="updateIdentitas()" />
+          </div>
+          <div>
+            <label>Judul Utama Ujian:</label>
+            <input type="text" id="set-judul" oninput="updateIdentitas()" />
+          </div>
+          <div>
+            <label>Subjudul / Keterangan:</label>
+            <input type="text" id="set-subjudul" oninput="updateIdentitas()" />
+          </div>
+          <div style="display:flex; gap:10px;">
+            <div style="flex:1;">
+              <label>Warna Tombol:</label>
+              <input type="color" id="set-warna-utama" oninput="updateIdentitas()" />
             </div>
-            <div>
-              <label>Nama Repository:</label>
-              <input type="text" id="gh-repo" placeholder="Contoh: LP-PSAS-2027" />
-            </div>
-            <div>
-              <label>GitHub Token (Classic - repo):</label>
-              <input type="password" id="gh-token" placeholder="Paste token ghp_... di sini" />
+            <div style="flex:1;">
+              <label>Warna Banner:</label>
+              <input type="color" id="set-warna-hero" oninput="updateIdentitas()" />
             </div>
           </div>
         </div>
 
-        <!-- 2. IDENTITAS & TAMPILAN SEKOLAH -->
-        <div class="admin-section">
-          <h4>2. Identitas Sekolah & Warna Tema</h4>
-          <div class="grid-2">
-            <div>
-              <label>Nama Sekolah:</label>
-              <input type="text" id="set-sekolah" oninput="updateIdentitas()" />
-            </div>
-            <div>
-              <label>Judul Utama Ujian:</label>
-              <input type="text" id="set-judul" oninput="updateIdentitas()" />
-            </div>
-            <div>
-              <label>Subjudul / Keterangan:</label>
-              <input type="text" id="set-subjudul" oninput="updateIdentitas()" />
-            </div>
-            <div style="display: flex; gap: 10px;">
-              <div style="flex: 1;">
-                <label>Warna Tombol:</label>
-                <input type="color" id="set-warna-utama" oninput="updateIdentitas()" />
-              </div>
-              <div style="flex: 1;">
-                <label>Warna Banner:</label>
-                <input type="color" id="set-warna-hero" oninput="updateIdentitas()" />
-              </div>
-            </div>
+        <div style="margin-top:14px; padding-top:14px; border-top:1px dashed #d8dee4;">
+          <label>Upload Logo Sekolah (PNG / JPG):</label>
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <input type="file" id="set-logo-file" accept="image/png, image/jpeg, image/webp" style="max-width:320px;" onchange="prosesUploadLogo(event)" />
+            <img id="preview-logo-admin" alt="Preview" onerror="this.style.display='none'" />
+            <button type="button" id="btn-hapus-logo" class="btn-kecil" style="background:#dc3545; display:none;" onclick="hapusLogo()">🗑️ Hapus Logo</button>
           </div>
         </div>
-
-        <!-- 3. KELOLA MAPEL & LINK -->
-        <h4 style="margin-bottom: 10px;">3. Kelola Mata Pelajaran & Link Soal</h4>
-        <div id="daftar-editor-mapel"></div>
-
-        <button
-          onclick="tambahMapelBaru()"
-          class="btn-kecil"
-          style="background: #0d6efd; padding: 10px 16px; margin-bottom: 18px;"
-        >
-          ➕ Tambah Mata Pelajaran Baru
-        </button>
-        <br />
-
-        <button
-          id="btnSimpan"
-          onclick="simpanKeGitHub()"
-          class="btn-kecil"
-          style="background: #198754; font-size: 1rem; padding: 12px 24px;"
-        >
-          💾 Simpan & Publikasikan ke Siswa
-        </button>
       </div>
-    </main>
 
-    <footer>
-      <div class="container" id="tampil-footer">Portal Ujian Digital</div>
-    </footer>
+      <h4 style="margin-bottom:10px;">3. Kelola Mata Pelajaran & Link Soal</h4>
+      <div id="daftar-editor-mapel"></div>
 
-    <script>
-      let appData = {
-        pengaturan: {
-          sekolah: 'NAMA SEKOLAH ANDA',
-          judul: 'PSAS Genap',
-          subjudul: 'Penilaian Sumatif Akhir Semester',
-          warnaUtama: '#f37021',
-          warnaHero: '#fff4e0'
-        },
-        jadwal: []
-      };
+      <button type="button" onclick="tambahMapelBaru()" class="btn-kecil" style="background:#0d6efd; padding:10px 16px; margin-bottom:18px;">
+        ➕ Tambah Mata Pelajaran Baru
+      </button>
+      <br />
 
-      const isAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
+      <button type="button" id="btnSimpan" onclick="simpanKeGitHub()" class="btn-kecil" style="background:#198754; font-size:1rem; padding:12px 24px;">
+        💾 Simpan & Publikasikan ke Siswa
+      </button>
+      <div id="statusSimpan" class="status-box"></div>
+    </div>
+  </main>
 
-      if (isAdmin) {
-        document.getElementById('panelAdmin').style.display = 'block';
-        // Otomatis deteksi username & repo dari URL github.io jika belum diisi
-        const hostParts = window.location.hostname.split('.');
-        const pathParts = window.location.pathname.split('/').filter(Boolean);
-        const autoUser = hostParts[1] === 'github' ? hostParts[0] : '';
-        const autoRepo = pathParts[0] || '';
+  <footer>
+    <div class="container" id="tampil-footer">Portal Ujian Digital</div>
+  </footer>
 
-        document.getElementById('gh-user').value = localStorage.getItem('gh_user') || autoUser;
-        document.getElementById('gh-repo').value = localStorage.getItem('gh_repo') || autoRepo;
-        document.getElementById('gh-token').value = localStorage.getItem('gh_token') || '';
-      }
+  <script>
+    let appData = {
+      pengaturan: {
+        sekolah: 'SMPN 52 BEKASI',
+        judul: 'PSAS Genap',
+        subjudul: 'Penilaian Sumatif Akhir Semester',
+        warnaUtama: '#f37021',
+        warnaHero: '#fff4e0',
+        logo: ''
+      },
+      jadwal: []
+    };
 
-      // 1. Muat data dari links.json
-      async function muatData() {
-        try {
-          const res = await fetch(`links.json?t=${Date.now()}`);
-          const data = await res.json();
-          if (data.pengaturan) appData.pengaturan = { ...appData.pengaturan, ...data.pengaturan };
-          if (data.jadwal) appData.jadwal = data.jadwal;
-          renderTampilanSiswa();
-          if (isAdmin) renderEditorAdmin();
-        } catch (err) {
-          console.error('Gagal memuat links.json:', err);
-        }
-      }
+    function deteksiRepo() {
+      const host = window.location.hostname.split('.');
+      const path = window.location.pathname.split('/').filter(Boolean);
+      const user = (host[1] === 'github' && host[0]) ? host[0] : 'irfan135795';
+      const repo = (host[1] === 'github' && path[0]) ? path[0] : 'FRONTEND-CBT-SMPN-52';
+      return { user, repo };
+    }
 
-      // 2. Terapkan identitas & render tombol siswa
-      function renderTampilanSiswa() {
-        const p = appData.pengaturan;
-        document.getElementById('page-title').innerText = `${p.judul} - ${p.sekolah}`;
-        document.getElementById('tampil-sekolah').innerText = p.sekolah;
-        document.getElementById('tampil-judul').innerText = p.judul;
-        document.getElementById('tampil-subjudul').innerText = p.subjudul;
-        document.getElementById('tampil-footer').innerText = `© ${new Date().getFullYear()} ${p.sekolah}`;
+    function isiRepoOtomatis() {
+      const info = deteksiRepo();
+      document.getElementById('gh-user').value = info.user;
+      document.getElementById('gh-repo').value = info.repo;
+      document.getElementById('gh-token').value = localStorage.getItem('gh_token') || '';
+    }
 
-        document.documentElement.style.setProperty('--warna-utama', p.warnaUtama);
-        document.documentElement.style.setProperty('--warna-hero', p.warnaHero);
-
-        const wadahSekarang = document.getElementById('wadah-sekarang');
-        const wadahBerikutnya = document.getElementById('wadah-berikutnya');
-        wadahSekarang.innerHTML = '';
-        wadahBerikutnya.innerHTML = '';
-
-        appData.jadwal.forEach((item) => {
-          const grup = document.createElement('div');
-          grup.className = 'mapel-group';
-
-          const judulP = document.createElement('p');
-          judulP.className = 'mapel-title';
-          judulP.innerText = item.mapel;
-          grup.appendChild(judulP);
-
-          item.tombol.forEach((t) => {
-            const btn = document.createElement('button');
-            btn.className = 'btn';
-            btn.innerText = t.label;
-            btn.onclick = () => {
-              if (t.url) {
-                const linkValid = t.url.startsWith('http') ? t.url : 'https://' + t.url;
-                window.open(linkValid, '_blank');
-              } else {
-                alert('Link ujian untuk sesi ini belum dibuka oleh panitia.');
-              }
-            };
-            grup.appendChild(btn);
-          });
-
-          const targetWadah = item.kategori === 'berikutnya' ? wadahBerikutnya : wadahSekarang;
-          targetWadah.appendChild(grup);
-        });
-      }
-
-      // 3. Render form admin
-      function renderEditorAdmin() {
-        const p = appData.pengaturan;
-        document.getElementById('set-sekolah').value = p.sekolah;
-        document.getElementById('set-judul').value = p.judul;
-        document.getElementById('set-subjudul').value = p.subjudul;
-        document.getElementById('set-warna-utama').value = p.warnaUtama;
-        document.getElementById('set-warna-hero').value = p.warnaHero;
-
-        const container = document.getElementById('daftar-editor-mapel');
-        container.innerHTML = '';
-
-        appData.jadwal.forEach((item, idxMapel) => {
-          const card = document.createElement('div');
-          card.className = 'admin-section';
-
-          let htmlTombol = '';
-          item.tombol.forEach((t, idxTombol) => {
-            htmlTombol += `
-              <div class="row-tombol">
-                <input type="text" value="${t.label}" placeholder="Label (mis: Kelas 7)" style="width: 150px;"
-                  onchange="appData.jadwal[${idxMapel}].tombol[${idxTombol}].label = this.value" />
-                <input type="text" value="${t.url}" placeholder="Paste link soal (Google Form / dll)..." style="flex: 1; min-width: 200px;"
-                  onchange="appData.jadwal[${idxMapel}].tombol[${idxTombol}].url = this.value.trim()" />
-                <button class="btn-kecil" style="background: #dc3545;" onclick="hapusTombol(${idxMapel}, ${idxTombol})">Hapus</button>
-              </div>
-            `;
-          });
-
-          card.innerHTML = `
-            <div style="display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; align-items: center;">
-              <input type="text" value="${item.mapel}" placeholder="Nama Mata Pelajaran" style="font-weight: bold; flex: 1; min-width: 200px;"
-                onchange="appData.jadwal[${idxMapel}].mapel = this.value" />
-              <select style="width: 180px;" onchange="appData.jadwal[${idxMapel}].kategori = this.value">
-                <option value="sekarang" ${item.kategori === 'sekarang' ? 'selected' : ''}>Jadwal Sekarang</option>
-                <option value="berikutnya" ${item.kategori === 'berikutnya' ? 'selected' : ''}>Jadwal Berikutnya</option>
-              </select>
-              <button class="btn-kecil" style="background: #6c757d;" onclick="hapusMapel(${idxMapel})">🗑️ Hapus Mapel</button>
-            </div>
-            ${htmlTombol}
-            <button class="btn-kecil" style="background: #0dcaf0; color: #000; margin-top: 4px;" onclick="tambahTombol(${idxMapel})">
-              + Tambah Tombol
-            </button>
-          `;
-          container.appendChild(card);
-        });
-      }
-
-      function updateIdentitas() {
-        appData.pengaturan.sekolah = document.getElementById('set-sekolah').value;
-        appData.pengaturan.judul = document.getElementById('set-judul').value;
-        appData.pengaturan.subjudul = document.getElementById('set-subjudul').value;
-        appData.pengaturan.warnaUtama = document.getElementById('set-warna-utama').value;
-        appData.pengaturan.warnaHero = document.getElementById('set-warna-hero').value;
-        renderTampilanSiswa();
-      }
-
-      function tambahMapelBaru() {
-        appData.jadwal.push({
-          kategori: 'sekarang',
-          mapel: 'Mata Pelajaran Baru',
-          tombol: [
-            { label: 'Kelas 7', url: '' },
-            { label: 'Kelas 8', url: '' },
-            { label: 'Kelas 9', url: '' }
-          ]
-        });
+    function toggleAdmin(paksaBuka) {
+      const panel = document.getElementById('panelAdmin');
+      const buka = paksaBuka === true ? true : panel.style.display !== 'block';
+      panel.style.display = buka ? 'block' : 'none';
+      if (buka) {
+        isiRepoOtomatis();
         renderEditorAdmin();
-        renderTampilanSiswa();
+        if (paksaBuka !== true) panel.scrollIntoView({ behavior: 'smooth' });
       }
+    }
 
-      function hapusMapel(idx) {
-        if (confirm('Hapus mata pelajaran ini?')) {
-          appData.jadwal.splice(idx, 1);
-          renderEditorAdmin();
-          renderTampilanSiswa();
-        }
-      }
+    function tampilkanPesan(idEl, pesan, sukses) {
+      const box = document.getElementById(idEl);
+      box.style.display = 'block';
+      box.style.background = sukses ? '#d1e7dd' : '#f8d7da';
+      box.style.color = sukses ? '#0f5132' : '#842029';
+      box.style.border = sukses ? '1px solid #badbcc' : '1px solid #f5c2c7';
+      box.innerText = pesan;
+    }
 
-      function tambahTombol(idxMapel) {
-        appData.jadwal[idxMapel].tombol.push({ label: 'Kelas Baru', url: '' });
-        renderEditorAdmin();
-      }
+    async function tesKoneksiGitHub() {
+      const user = document.getElementById('gh-user').value.trim();
+      const repo = document.getElementById('gh-repo').value.trim();
+      const token = document.getElementById('gh-token').value.trim();
 
-      function hapusTombol(idxMapel, idxTombol) {
-        appData.jadwal[idxMapel].tombol.splice(idxTombol, 1);
-        renderEditorAdmin();
-      }
+      if (!token) return tampilkanPesan('statusTes', '❌ Kotak GitHub Token masih kosong.', false);
 
-      // 4. Simpan ke GitHub
-      async function simpanKeGitHub() {
-        const user = document.getElementById('gh-user').value.trim();
-        const repo = document.getElementById('gh-repo').value.trim();
-        const token = document.getElementById('gh-token').value.trim();
-
-        if (!user || !repo || !token) {
-          return alert('Lengkapi Username GitHub, Nama Repository, dan GitHub Token terlebih dahulu!');
+      tampilkanPesan('statusTes', '⏳ Mengecek token & repository...', true);
+      try {
+        const resUser = await fetch('https://api.github.com/user', {
+          headers: { Authorization: 'Bearer ' + token }
+        });
+        if (resUser.status === 401) {
+          return tampilkanPesan('statusTes', '❌ Token DITOLAK GitHub (401 Bad credentials). Buat ulang Classic Token baru dengan centang "repo".', false);
         }
 
-        localStorage.setItem('gh_user', user);
-        localStorage.setItem('gh_repo', repo);
+        const resRepo = await fetch('https://api.github.com/repos/' + user + '/' + repo, {
+          headers: { Authorization: 'Bearer ' + token }
+        });
+        if (resRepo.status === 404) {
+          return tampilkanPesan('statusTes', '❌ Token VALID, tapi repo "' + user + '/' + repo + '" tidak ditemukan. Periksa ejaan Nama Repository.', false);
+        }
+
+        const repoInfo = await resRepo.json();
+        if (!repoInfo.permissions || !repoInfo.permissions.push) {
+          return tampilkanPesan('statusTes', '⚠️ Token terbaca tapi tidak punya izin tulis (push). Pastikan kotak "repo" dicentang saat membuat token.', false);
+        }
+
         localStorage.setItem('gh_token', token);
+        tampilkanPesan('statusTes', '✅ Koneksi SUKSES! Token valid & terhubung ke "' + user + '/' + repo + '".', true);
+      } catch (e) {
+        tampilkanPesan('statusTes', '❌ Gagal jaringan: ' + e.message, false);
+      }
+    }
 
-        const btn = document.getElementById('btnSimpan');
-        btn.innerText = '⏳ Menyimpan ke GitHub...';
-        btn.disabled = true;
+    async function muatData() {
+      const info = deteksiRepo();
+      const urls = [
+        'https://raw.githubusercontent.com/' + info.user + '/' + info.repo + '/main/links.json?v=' + Date.now(),
+        'links.json?v=' + Date.now()
+      ];
 
+      for (const u of urls) {
         try {
-          const apiUrl = `https://api.github.com/repos/${user}/${repo}/contents/links.json`;
-          const getRes = await fetch(apiUrl, {
-            headers: { Authorization: `Bearer ${token}` }
-          });
-          if (!getRes.ok) throw new Error('File links.json atau repo tidak ditemukan');
-          const fileData = await getRes.json();
-
-          const jsonStr = JSON.stringify(appData, null, 2);
-          const contentBase64 = btoa(unescape(encodeURIComponent(jsonStr)));
-
-          const updateRes = await fetch(apiUrl, {
-            method: 'PUT',
-            headers: {
-              Authorization: `Bearer ${token}`,
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              message: 'Update portal ujian dari Panel Admin',
-              content: contentBase64,
-              sha: fileData.sha
-            })
-          });
-
-          if (updateRes.ok) {
-            renderTampilanSiswa();
-            alert('✅ Berhasil disimpan! Perubahan akan aktif di halaman siswa dalam ±30 detik.');
-          } else {
-            alert('❌ Gagal menyimpan. Periksa kembali GitHub Token Anda.');
+          const res = await fetch(u, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.pengaturan) {
+              appData.pengaturan = Object.assign({}, appData.pengaturan, data.pengaturan);
+              appData.jadwal = Array.isArray(data.jadwal) ? data.jadwal : [];
+              break;
+            }
           }
-        } catch (e) {
-          alert('❌ Gagal terhubung ke GitHub. Periksa Username, Nama Repo, Token, dan pastikan file links.json ada.');
-        } finally {
-          btn.innerText = '💾 Simpan & Publikasikan ke Siswa';
-          btn.disabled = false;
-        }
+        } catch (e) {}
       }
 
-      muatData();
-    </script>
-  </body>
+      renderTampilanSiswa();
+      const paramAdmin = new URLSearchParams(window.location.search.toLowerCase()).get('admin');
+      if (paramAdmin === '1') toggleAdmin(true);
+    }
+
+    function renderTampilanSiswa() {
+      const p = appData.pengaturan;
+      document.getElementById('page-title').innerText = p.judul + ' - ' + p.sekolah;
+      document.getElementById('tampil-sekolah').innerText = p.sekolah;
+      document.getElementById('tampil-judul').innerText = p.judul;
+      document.getElementById('tampil-subjudul').innerText = p.subjudul;
+      document.getElementById('tampil-footer').innerText = '© ' + new Date().getFullYear() + ' ' + p.sekolah;
+
+      const lNav = document.getElementById('tampil-logo-nav');
+      const lHero = document.getElementById('tampil-logo-hero');
+      const logoValid = p.logo && (p.logo.startsWith('data:image') || p.logo.startsWith('http'));
+      if (logoValid) {
+        lNav.src = p.logo; lNav.style.display = 'block';
+        lHero.src = p.logo; lHero.style.display = 'block';
+      } else {
+        lNav.style.display = 'none';
+        lHero.style.display = 'none';
+      }
+
+      document.documentElement.style.setProperty('--warna-utama', p.warnaUtama);
+      document.documentElement.style.setProperty('--warna-hero', p.warnaHero);
+
+      const wSek = document.getElementById('wadah-sekarang');
+      const wBer = document.getElementById('wadah-berikutnya');
+      wSek.innerHTML = '';
+      wBer.innerHTML = '';
+
+      if (!appData.jadwal || appData.jadwal.length === 0) {
+        wSek.innerHTML = '<p style="color:#777;">Belum ada jadwal ujian.</p>';
+        wBer.innerHTML = '<p style="color:#777;">Belum ada jadwal berikutnya.</p>';
+        return;
+      }
+
+      appData.jadwal.forEach(function(item) {
+        const grup = document.createElement('div');
+        grup.className = 'mapel-group';
+        const judulP = document.createElement('p');
+        judulP.className = 'mapel-title';
+        judulP.innerText = item.mapel;
+        grup.appendChild(judulP);
+
+        (item.tombol || []).forEach(function(t) {
+          const btn = document.createElement('button');
+          btn.className = 'btn';
+          btn.innerText = t.label;
+          btn.onclick = function() {
+            if (t.url) window.open(t.url.startsWith('http') ? t.url : 'https://' + t.url, '_blank');
+            else alert('Link ujian untuk sesi ini belum dibuka oleh panitia.');
+          };
+          grup.appendChild(btn);
+        });
+        (item.kategori === 'berikutnya' ? wBer : wSek).appendChild(grup);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderEditorAdmin() {
+      const p = appData.pengaturan;
+      document.getElementById('set-sekolah').value = p.sekolah;
+      document.getElementById('set-judul').value = p.judul;
+      document.getElementById('set-subjudul').value = p.subjudul;
+      document.getElementById('set-warna-utama').value = p.warnaUtama;
+      document.getElementById('set-warna-hero').value = p.warnaHero;
+
+      const prev = document.getElementById('preview-logo-admin');
+      const btnHps = document.getElementById('btn-hapus-logo');
+      const logoValid = p.logo && (p.logo.startsWith('data:image') || p.logo.startsWith('http'));
+      if (logoValid) {
+        prev.src = p.logo; prev.style.display = 'block';
+        btnHps.style.display = 'inline-block';
+      } else {
+        prev.style.display = 'none';
+        btnHps.style.display = 'none';
+      }
+
+      const box = document.getElementById('daftar-editor-mapel');
+      box.innerHTML = '';
+      appData.jadwal.forEach(function(item, i) {
+        const card = document.createElement('div');
+        card.className = 'admin-section';
+        let tombolHtml = '';
+        (item.tombol || []).forEach(function(t, j) {
+          tombolHtml += '<div class="row-tombol">' +
+            '<input type="text" value="' + escapeHtml(t.label) + '" style="width:150px;" oninput="appData.jadwal[' + i + '].tombol[' + j + '].label=this.value" />' +
+            '<input type="text" value="' + escapeHtml(t.url) + '" placeholder="Paste link soal..." style="flex:1; min-width:200px;" oninput="appData.jadwal[' + i + '].tombol[' + j + '].url=this.value.trim()" />' +
+            '<button type="button" class="btn-kecil" style="background:#dc3545;" onclick="hapusTombol(' + i + ',' + j + ')">Hapus</button>' +
+          '</div>';
+        });
+        card.innerHTML =
+          '<div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;align-items:center;">' +
+            '<input type="text" value="' + escapeHtml(item.mapel) + '" style="font-weight:bold;flex:1;min-width:200px;" oninput="appData.jadwal[' + i + '].mapel=this.value" />' +
+            '<select style="width:180px;" onchange="appData.jadwal[' + i + '].kategori=this.value">' +
+              '<option value="sekarang"' + (item.kategori === 'sekarang' ? ' selected' : '') + '>Jadwal Sekarang</option>' +
+              '<option value="berikutnya"' + (item.kategori === 'berikutnya' ? ' selected' : '') + '>Jadwal Berikutnya</option>' +
+            '</select>' +
+            '<button type="button" class="btn-kecil" style="background:#6c757d;" onclick="hapusMapel(' + i + ')">🗑️ Hapus Mapel</button>' +
+          '</div>' + tombolHtml +
+          '<button type="button" class="btn-kecil" style="background:#0dcaf0;color:#000;margin-top:4px;" onclick="tambahTombol(' + i + ')">+ Tambah Tombol</button>';
+        box.appendChild(card);
+      });
+    }
+
+    function prosesUploadLogo(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const max = 200;
+          let w = img.width, h = img.height;
+          if (w > h && w > max) { h *= max / w; w = max; }
+          else if (h > max) { w *= max / h; h = max; }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          appData.pengaturan.logo = canvas.toDataURL('image/png');
+          renderTampilanSiswa();
+          renderEditorAdmin();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function hapusLogo() {
+      appData.pengaturan.logo = '';
+      document.getElementById('set-logo-file').value = '';
+      renderTampilanSiswa();
+      renderEditorAdmin();
+    }
+
+    function updateIdentitas() {
+      appData.pengaturan.sekolah = document.getElementById('set-sekolah').value;
+      appData.pengaturan.judul = document.getElementById('set-judul').value;
+      appData.pengaturan.subjudul = document.getElementById('set-subjudul').value;
+      appData.pengaturan.warnaUtama = document.getElementById('set-warna-utama').value;
+      appData.pengaturan.warnaHero = document.getElementById('set-warna-hero').value;
+      renderTampilanSiswa();
+    }
+
+    function tambahMapelBaru() {
+      appData.jadwal.push({
+        kategori: 'sekarang',
+        mapel: 'Mata Pelajaran Baru',
+        tombol: [{ label: 'Kelas 7', url: '' }, { label: 'Kelas 8', url: '' }, { label: 'Kelas 9', url: '' }]
+      });
+      renderEditorAdmin(); renderTampilanSiswa();
+    }
+    function hapusMapel(i) { if (confirm('Hapus mata pelajaran ini?')) { appData.jadwal.splice(i, 1); renderEditorAdmin(); renderTampilanSiswa(); } }
+    function tambahTombol(i) { appData.jadwal[i].tombol.push({ label: 'Kelas Baru', url: '' }); renderEditorAdmin(); }
+    function hapusTombol(i, j) { appData.jadwal[i].tombol.splice(j, 1); renderEditorAdmin(); }
+
+    async function simpanKeGitHub() {
+      const user = document.getElementById('gh-user').value.trim();
+      const repo = document.getElementById('gh-repo').value.trim();
+      const token = document.getElementById('gh-token').value.trim();
+      if (!user || !repo || !token) {
+        return tampilkanPesan('statusSimpan', '❌ Lengkapi Username, Nama Repository, dan Token terlebih dahulu.', false);
+      }
+
+      localStorage.setItem('gh_token', token);
+      const btn = document.getElementById('btnSimpan');
+      btn.innerText = '⏳ Menyimpan ke GitHub...';
+      btn.disabled = true;
+
+      try {
+        const apiUrl = 'https://api.github.com/repos/' + user + '/' + repo + '/contents/links.json';
+        const getRes = await fetch(apiUrl + '?t=' + Date.now(), {
+          headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
+          cache: 'no-store'
+        });
+
+        let sha = null;
+        if (getRes.ok) {
+          const fileData = await getRes.json();
+          sha = fileData.sha;
+        } else if (getRes.status === 401) {
+          throw new Error('Token tidak valid / kedaluwarsa (401). Buat ulang Classic Token dengan centang "repo".');
+        } else if (getRes.status !== 404) {
+          throw new Error('Gagal mengakses repo "' + user + '/' + repo + '" (Kode ' + getRes.status + ').');
+        }
+
+        const contentBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(appData, null, 2))));
+        const payload = { message: 'Update jadwal ujian', content: contentBase64 };
+        if (sha) payload.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            Authorization: 'Bearer ' + token,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (putRes.ok) {
+          renderTampilanSiswa();
+          tampilkanPesan('statusSimpan', '✅ Berhasil disimpan permanen ke "' + user + '/' + repo + '"!', true);
+        } else {
+          const errJson = await putRes.json().catch(() => ({}));
+          throw new Error(errJson.message || 'Gagal menyimpan (Kode ' + putRes.status + ')');
+        }
+      } catch (err) {
+        tampilkanPesan('statusSimpan', '❌ ' + err.message, false);
+      } finally {
+        btn.innerText = '💾 Simpan & Publikasikan ke Siswa';
+        btn.disabled = false;
+      }
+    }
+
+    muatData();
+  </script>
+</body>
 </html>
